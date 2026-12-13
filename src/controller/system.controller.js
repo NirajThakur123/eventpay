@@ -1,7 +1,9 @@
 import { getDateAndTime } from "../services/system.services.js";
+import { ApiError } from "../utils/ApiError.js";
 
 export const getHealth = (req, res) => {
   const dateTime = getDateAndTime();
+  throw new ApiError(400, "asdfdsa");
   res.status(200).json({
     status: "ok",
     message: `Server is running`,
