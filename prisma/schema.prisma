@@ -21,8 +21,24 @@ model Events {
   location String
   type String
   date DateTime
-  createdAt DateTime 
+  organizerId String
+  organizer Users @relation(fields: [organizerId] ,references: [id])
+
+  createdAt DateTime @default(now())
   updatedAt DateTime
 
   @@map("events")
+}
+
+
+model Users {
+  id String @id @default(uuid())
+  name String
+  email String
+  password String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  events Events[]
+  @@map("users")
 }
